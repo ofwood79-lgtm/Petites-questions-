@@ -1,0 +1,117 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Questionnaire Évelyne – Cadeaux & Préférences</title>
+  <meta name="description" content="Questionnaire léger et utile pour mieux connaître les goûts cadeaux." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">💎</div>
+        <div class="brand__text">
+          <div class="brand__title">Questionnaire</div>
+          <div class="brand__subtitle">Évelyne • 42 ans • Cadeaux & préférences</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button class="btn btn--ghost" id="btnReset" title="Effacer les réponses">Reset</button>
+        <button class="btn btn--ghost" id="btnCopyText" title="Copier en texte">Copier</button>
+        <button class="btn" id="btnDownloadJson" title="Télécharger en JSON">Exporter JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Mieux connaître ses goûts (sans virer enquête du FBI)</h1>
+        <p class="muted">
+          Remplis ça ensemble, relax. Ça te donne une “carte au trésor” pour les futurs cadeaux.
+          <span class="chip">Sauvegarde auto</span>
+        </p>
+      </div>
+
+      <div class="card progressCard">
+        <div class="progressTop">
+          <div class="muted"><span id="answeredCount">0</span>/<span id="totalCount">0</span> répondu</div>
+          <div class="muted" id="progressPct">0%</div>
+        </div>
+        <div class="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progressFill" id="progressFill"></div>
+        </div>
+        <div class="progressHint muted" id="progressHint">Commence par la question 1.</div>
+      </div>
+    </section>
+
+    <section class="card formCard">
+      <div class="formHeader">
+        <h2>Questions</h2>
+        <p class="muted">Astuce : tu peux répondre “autre” et préciser. Rien n’est obligatoire.</p>
+      </div>
+
+      <form id="quizForm" novalidate>
+        <div id="questionsMount" class="questions"></div>
+
+        <div class="footerActions">
+          <button type="button" class="btn btn--ghost" id="btnScrollTop">↑ Haut</button>
+          <button type="button" class="btn btn--ghost" id="btnPreview">Aperçu</button>
+          <button type="submit" class="btn btn--primary">Terminer</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card resultCard" id="resultCard" aria-live="polite" hidden>
+      <div class="resultHeader">
+        <h2>Résumé</h2>
+        <p class="muted">Le but : te donner des idées claires (fleurs, couleurs, bijoux, vibe, etc.).</p>
+      </div>
+
+      <div class="resultGrid" id="resultGrid"></div>
+
+      <div class="footerActions">
+        <button class="btn btn--ghost" id="btnEdit">Modifier</button>
+        <button class="btn" id="btnCopyJson">Copier JSON</button>
+        <button class="btn btn--primary" id="btnCopySummary">Copier résumé</button>
+      </div>
+    </section>
+
+    <footer class="footer muted">
+      Fait avec amour… et un peu de stratégie. 😉
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__top">
+        <h3 id="modalTitle">Aperçu</h3>
+        <button class="iconBtn" id="modalClose" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal__content" id="modalContent"></div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="modalCopy">Copier</button>
+        <button class="btn btn--primary" id="modalOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
